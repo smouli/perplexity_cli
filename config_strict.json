@@ -14,7 +14,7 @@
     }
   },
   "general": {
-    "allow_fallback_to_enabled_methods": false,
+# REMOVED BY FEATURE FLAG DETECTOR: # REMOVED BY FEATURE FLAG DETECTOR:     "allow_fallback_to_enabled_methods": false,
     "description": "Strict mode - no fallbacks allowed"
   }
 }
