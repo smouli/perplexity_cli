@@ -32,7 +32,7 @@
     }
   },
   "general": {
-    "allow_fallback_to_enabled_methods": true,
+# REMOVED BY FEATURE FLAG DETECTOR: # REMOVED BY FEATURE FLAG DETECTOR:     "allow_fallback_to_enabled_methods": true,
     "description": "If requested method is disabled, fallback to first enabled method"
   }
 }
