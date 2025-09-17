@@ -30,7 +30,7 @@ class PerplexityBenchmark:
         ]
         
         # Get enabled ranking methods from config
-        self.rankers = self.get_enabled_rankers()
+# REMOVED BY FEATURE FLAG DETECTOR: # REMOVED BY FEATURE FLAG DETECTOR:         self.rankers = self.get_enabled_rankers()
         
         # Results storage
         self.results = {}
@@ -63,7 +63,7 @@ class PerplexityBenchmark:
                 }
             }
     
-    def get_enabled_rankers(self) -> List[str]:
+# REMOVED BY FEATURE FLAG DETECTOR: # REMOVED BY FEATURE FLAG DETECTOR:     def get_enabled_rankers(self) -> List[str]:
         """Get list of enabled ranking methods from configuration."""
         enabled = []
         for method, settings in self.config.get("ranking_methods", {}).items():
