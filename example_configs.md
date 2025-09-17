@@ -10,7 +10,7 @@
     "cross-encoder": {"enabled": false}
   },
   "general": {
-    "allow_fallback_to_enabled_methods": true
+# REMOVED BY FEATURE FLAG DETECTOR: # REMOVED BY FEATURE FLAG DETECTOR:     "allow_fallback_to_enabled_methods": true
   }
 }
 ```
@@ -58,7 +58,7 @@
     "cross-encoder": {"enabled": false}
   },
   "general": {
-    "allow_fallback_to_enabled_methods": false
+# REMOVED BY FEATURE FLAG DETECTOR: # REMOVED BY FEATURE FLAG DETECTOR:     "allow_fallback_to_enabled_methods": false
   }
 }
 ```
