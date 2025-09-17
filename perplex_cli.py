@@ -23,7 +23,7 @@ from urllib.parse import urlparse
 import trafilatura
 from bs4 import BeautifulSoup
 
-from sklearn.feature_extraction.text import TfidfVectorizer
+# REMOVED BY FEATURE FLAG DETECTOR: # REMOVED BY FEATURE FLAG DETECTOR: from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 # Optional: BM25 for tie-breaks / backup
@@ -62,7 +62,7 @@ def load_config(config_path: str = "config.json") -> Dict:
                 "embedding": {"enabled": True, "default_model": "all-MiniLM-L6-v2"},
                 "cross-encoder": {"enabled": True, "default_model": "cross-encoder/ms-marco-MiniLM-L-6-v2"}
             },
-            "general": {"allow_fallback_to_enabled_methods": True}
+# REMOVED BY FEATURE FLAG DETECTOR: # REMOVED BY FEATURE FLAG DETECTOR:             "general": {"allow_fallback_to_enabled_methods": True}
         }
     
     try:
@@ -73,11 +73,11 @@ def load_config(config_path: str = "config.json") -> Dict:
         console.print("[yellow]Using default configuration[/yellow]")
         return load_config.__defaults__[0] if hasattr(load_config, '__defaults__') else {}
 
-def is_method_enabled(config: Dict, method: str) -> bool:
+# REMOVED BY FEATURE FLAG DETECTOR: # REMOVED BY FEATURE FLAG DETECTOR: def is_method_enabled(config: Dict, method: str) -> bool:
     """Check if a ranking method is enabled in the configuration."""
     return config.get("ranking_methods", {}).get(method, {}).get("enabled", False)
 
-def get_enabled_methods(config: Dict) -> List[str]:
+# REMOVED BY FEATURE FLAG DETECTOR: def get_enabled_methods(config: Dict) -> List[str]:
     """Get list of enabled ranking methods."""
     methods = []
     for method, settings in config.get("ranking_methods", {}).items():
@@ -92,9 +92,9 @@ def get_method_model(config: Dict, method: str) -> Optional[str]:
 
 def validate_method_availability(method: str, config: Dict) -> Tuple[bool, str]:
     """Validate if a method is available and enabled."""
-    if not is_method_enabled(config, method):
-        enabled_methods = get_enabled_methods(config)
-        if config.get("general", {}).get("allow_fallback_to_enabled_methods", True) and enabled_methods:
+# REMOVED BY FEATURE FLAG DETECTOR: # REMOVED BY FEATURE FLAG DETECTOR:     if not is_method_enabled(config, method):
+# REMOVED BY FEATURE FLAG DETECTOR:         enabled_methods = get_enabled_methods(config)
+# REMOVED BY FEATURE FLAG DETECTOR: # REMOVED BY FEATURE FLAG DETECTOR:         if config.get("general", {}).get("allow_fallback_to_enabled_methods", True) and enabled_methods:
             return False, f"Method '{method}' is disabled. Falling back to '{enabled_methods[0]}'"
         else:
             return False, f"Method '{method}' is disabled and no fallback is allowed"
@@ -457,8 +457,8 @@ def main(
     # Check if the requested method is available and enabled
     is_available, message = validate_method_availability(ranker, config)
     if not is_available:
-        if config.get("general", {}).get("allow_fallback_to_enabled_methods", True):
-            enabled_methods = get_enabled_methods(config)
+# REMOVED BY FEATURE FLAG DETECTOR: # REMOVED BY FEATURE FLAG DETECTOR:         if config.get("general", {}).get("allow_fallback_to_enabled_methods", True):
+# REMOVED BY FEATURE FLAG DETECTOR:             enabled_methods = get_enabled_methods(config)
             if enabled_methods:
                 console.print(f"[yellow]{message}[/yellow]")
                 ranker = enabled_methods[0]  # Use first enabled method as fallback
